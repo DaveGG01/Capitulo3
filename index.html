@@ -1350,7 +1350,7 @@
       <div class="modal-video-pie">
         <span>Canal de apoyo: <strong>Histología Fácil</strong></span>
         <a id="enlace-externo-youtube" href="https://www.youtube.com/watch?v=AJQXp93c4EY" target="_blank" rel="noopener noreferrer">Abrir directamente en YouTube ↗</a>
-      </div>
+      <
     </div>
   </div>
 
@@ -2557,6 +2557,23 @@
       const listaEtiquetas = card.querySelector(".lista-marcas-etiquetas");
       const inputGuia = card.querySelector(".input-guia-editable");
       const areaDesc = card.querySelector(".area-descripcion");
+
+
+
+const AUTH_ENDPOINT = "https://script.google.com/macros/s/AKfycby6La-g2AroIoDMbzpDwBW_T1u3duqwardZHFRlK6B2mxfMMvuLZ9PFd3UxmsNKyg/exec";
+
+const res = await fetch(AUTH_ENDPOINT, {
+  method: "POST",
+  headers: { "Content-Type": "text/plain;charset=utf-8" },
+  body: JSON.stringify({
+    usuario: inputUser.value.trim(),
+    password: inputPass.value
+  })
+});
+
+const data = await res.json().catch(() => ({}));
+
+
 
       let imagenPersonalizadaDataUrl = cfg.imagenSrc && cfg.imagenSrc !== srcDefecto ? cfg.imagenSrc : null;
       let videoUrlActual = (typeof cfg.videoUrl === "string" && esUrlYoutubeValida(cfg.videoUrl)) ? cfg.videoUrl.trim() : "";
